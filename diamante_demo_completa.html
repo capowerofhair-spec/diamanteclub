@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Diamante Club</title>
+<meta name="description" content="Diamante Club. Solo para mayores de 18 años. Jugá con responsabilidad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* ---------- Base ---------- */
+:root{color-scheme:dark;--bg:#030304;--card:#121218;--line:#2c2d36;--ink:#fff;--soft:#a7afbf;--ice:#cfe6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(700px 480px at 50% 0,#1d2532,transparent 70%),var(--bg)}
+main{position:relative;z-index:1;width:min(100% - 32px,460px);margin:auto;padding:32px 0 110px;display:grid;gap:18px}
+.card{background:linear-gradient(160deg,#181922,var(--card));border:1px solid var(--line);border-radius:24px;padding:24px 18px}
+
+/* ---------- Regalos flotando y entrada ---------- */
+.gifts{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.gifts svg{position:absolute;bottom:-70px;opacity:0;animation:rise linear infinite}
+@keyframes rise{10%,80%{opacity:.6}100%{transform:translateY(calc(-100vh - 140px)) rotate(35deg);opacity:0}}
+.logo,.card{animation:enter .7s both}.cta{animation-delay:.12s}.info{animation-delay:.24s}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+
+/* ---------- Logo ---------- */
+.logo{text-align:center;margin-bottom:6px}
+.logo svg{width:112px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 22px #9ccbff66);animation:float 5s ease-in-out infinite}
+.logo b{font:400 50px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.05em}
+@keyframes float{50%{transform:translateY(-5px)}}
+
+/* ---------- Contacto ---------- */
+.cta{text-align:center}
+h1{font:400 clamp(36px,11.5vw,50px)/1.05 "Bebas Neue",Impact,sans-serif;margin:0 0 20px;text-shadow:0 0 22px #ffffff40;text-wrap:balance}
+#go{width:100%;min-height:58px;border:0;border-radius:16px;cursor:pointer;color:#07090d;font:800 18px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;
+background:linear-gradient(110deg,#fff 30%,var(--ice));box-shadow:0 8px 30px #b5d8ff33;transition:transform .15s;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.025);box-shadow:0 8px 44px #b5d8ff80}}
+#go:hover{transform:translateY(-2px)}#go:active{transform:scale(.98)}
+#go:focus-visible,.dots button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.min{display:inline-block;margin:18px 0;padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:#1d1e27;color:var(--soft);font-weight:600;font-size:14px}
+.min svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.min b{color:#fff}
+.cta p{margin:0;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-weight:600;font-size:14px}
+
+.legal{text-align:center;color:#8b93a3;font-size:13px;margin:0}
+
+/* Respeta a quien pide menos movimiento */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+ .gifts svg{filter:drop-shadow(0 0 9px #e9bb6355)}
+.gifts .spark{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#f4d58b;box-shadow:0 0 9px #f4d58b;animation:rise linear infinite;opacity:0}
+
+.prize-demo{position:fixed;z-index:5;bottom:16px;left:50%;width:min(420px,calc(100% - 32px));padding:12px 16px;border:1px solid #b69a52;border-radius:14px;background:#1c1b19;display:flex;align-items:center;gap:12px;transform:translateX(-50%);animation:prize-demo 10s infinite;pointer-events:none;box-shadow:0 0 18px #b69a5233}
+.prize-demo strong,.prize-demo small{display:block}.prize-demo small{color:#d5c6a4}.prize-demo .prize-label{color:#e8c66a;font-size:12px}
+@keyframes prize-demo{0%,15%,90%,100%{transform:translate(-50%,140%);opacity:0}25%,75%{transform:translate(-50%,0);opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gift" viewBox="0 0 48 48">
+<path d="M24 14C16 14 11 11 13 6s10-2 11 8c1-10 9-13 11-8s-3 8-11 8z" fill="none" stroke="#f4d58b" stroke-width="3.5"/>
+<path fill="#29251d" d="M8 24h32v20H8z"/><path fill="#a77c32" d="M4 14h40v10H4z"/><path fill="#f4d58b" d="M20 14h8v30h-8z"/></symbol></svg>
+<div class="gifts" id="gifts" aria-hidden="true"></div>
+
+<main>
+<p class="legal" style="margin:0;color:var(--ice)">Simulación académica · Contacto con el equipo de exposición · Sin apuestas ni dinero real</p>
+<header class="logo">
+<svg viewBox="0 0 120 96" aria-hidden="true">
+<g stroke="#0b1019" stroke-width="1.5" stroke-linejoin="round">
+<path fill="#e9f4ff" d="M28 6 44 34H4z"/><path fill="#fff" d="M28 6h32L44 34z"/>
+<path fill="#bcd9f7" d="M60 6 76 34H44z"/><path fill="#f4faff" d="M60 6h32L76 34z"/>
+<path fill="#a3c7ee" d="M92 6l24 28H76z"/>
+<path fill="#c5dffa" d="M4 34h40l16 58z"/><path fill="#fff" d="M44 34h32L60 92z"/><path fill="#86aedb" d="M76 34h40L60 92z"/>
+</g></svg>
+<b>DIAMANTE CLUB</b>
+</header>
+
+<section class="card cta">
+<h1>30% OFF<br>en tu primera carga</h1>
+<p style="border:0;padding:0 0 18px;color:var(--ice)">Un regalo de bienvenida</p>
+<button id="go">CONTACTARSE
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>
+</button>
+<div class="min"><svg aria-hidden="true"><use href="#gift"/></svg>Mínimo de carga simulado: <b>$3.000</b></div>
+<p id="msg" role="status">Contacto con el equipo académico. Solo para mayores de 18 años.</p>
+</section>
+
+
+
+<p class="legal">Solo para mayores de 18 años. Jugar compulsivamente es perjudicial para la salud.</p>
+</main>
+<aside class="prize-demo" aria-label="Ejemplo de notificación ficticia"><span aria-hidden="true" style="font-size:28px">🏆</span><div><span class="prize-label">Premio ficticio · Simulación</span><strong>Nico acaba de ganar $50.000</strong><small>Hace 2 minutos</small></div></aside>
+
+
+
+<script>
+const $ = id => document.getElementById(id);
+$("go").onclick = () => {
+ $("msg").textContent = "Abriendo WhatsApp del equipo académico…";
+ window.location.href = "https://wa.me/5492236796847";
+};
+$("gifts").innerHTML = [[2,54,13,0],[12,32,17,5],[22,23,15,9],[76,28,18,2],[85,46,14,7],[94,58,16,11]].map(([x,w,t,d]) =>
+  `<svg width="${w}" height="${w}" style="left:${x}%;animation-duration:${t}s;animation-delay:${d - 9}s"><use href="#gift"/></svg>`).join("");
+for(let i=0;i<20;i++){const p=document.createElement('i');p.className='spark';p.style.left=((i*37)%100)+'%';p.style.animationDuration=(9+i%7)+'s';p.style.animationDelay=(-i*1.3)+'s';$('gifts').append(p);}
+</script>
+</body>
+</html>
