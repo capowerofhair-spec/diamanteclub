@@ -60,7 +60,7 @@ background:linear-gradient(110deg,#fff 30%,var(--ice));box-shadow:0 8px 30px #b5
 <div class="gifts" id="gifts" aria-hidden="true"></div>
 
 <main>
-<p class="legal" style="margin:0;color:var(--ice)">Simulación académica · Contacto con el equipo de exposición · Sin apuestas ni dinero real</p>
+<p class="legal" style="margin:0;color:var(--ice)"></p>
 <header class="logo">
 <svg viewBox="0 0 120 96" aria-hidden="true">
 <g stroke="#0b1019" stroke-width="1.5" stroke-linejoin="round">
@@ -79,7 +79,7 @@ background:linear-gradient(110deg,#fff 30%,var(--ice));box-shadow:0 8px 30px #b5
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>
 </button>
 <div class="min"><svg aria-hidden="true"><use href="#gift"/></svg>Mínimo de carga simulado: <b>$3.000</b></div>
-<p id="msg" role="status">Contacto con el equipo académico. Solo para mayores de 18 años.</p>
+<p id="msg" role="status"> Solo para mayores de 18 años.</p>
 </section>
 
 
@@ -93,7 +93,7 @@ background:linear-gradient(110deg,#fff 30%,var(--ice));box-shadow:0 8px 30px #b5
 <script>
 const $ = id => document.getElementById(id);
 $("go").onclick = () => {
- $("msg").textContent = "Abriendo WhatsApp del equipo académico…";
+ $("msg").textContent = "Abriendo WhatsApp del equipo…";
  window.location.href = "https://wa.me/5492236796847";
 };
 $("gifts").innerHTML = [[2,54,13,0],[12,32,17,5],[22,23,15,9],[76,28,18,2],[85,46,14,7],[94,58,16,11]].map(([x,w,t,d]) =>
